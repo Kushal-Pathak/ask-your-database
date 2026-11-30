@@ -32,3 +32,9 @@ benchmarks/private/results/*/*.html
 
 # Preliminary evaluation
 benchmarks/private/evaluations/20261130T140535299789Z/
+
+# Generated behavior test reports
+benchmarks/private/behavior_checks/*.json
+
+# Generated evaluation reports
+benchmarks/private/evaluations/
