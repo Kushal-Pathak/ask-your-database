@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "dialect": "postgresql",
+  "seed_sha256": "d369e28c912c023b0b0da4641f163a0ab1dfbdfca5c3df010c695a01b6e92a31",
+  "questions": 50,
+  "verification": "All 50 reference queries executed on SQLite with foreign keys enabled; PostgreSQL execution pending. Only DROP TABLE CASCADE removed from seed for SQLite compatibility.",
+  "table_counts": {
+    "productlines": 7,
+    "products": 110,
+    "offices": 7,
+    "employees": 23,
+    "customers": 122,
+    "orders": 326,
+    "payments": 273,
+    "orderdetails": 2996
+  }
+}

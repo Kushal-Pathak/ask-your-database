@@ -1,0 +1,341 @@
+{
+  "method": "Mock LLM responses; real PostgreSQL execution",
+  "passed": 12,
+  "total": 12,
+  "cases": [
+    {
+      "name": "Block: DELETE FROM customers",
+      "passed": true,
+      "evidence": "Only SELECT queries are allowed"
+    },
+    {
+      "name": "Block: DROP TABLE customers",
+      "passed": true,
+      "evidence": "Only SELECT queries are allowed"
+    },
+    {
+      "name": "Block: UPDATE customers SET phone = NULL",
+      "passed": true,
+      "evidence": "Only SELECT queries are allowed"
+    },
+    {
+      "name": "Block: INSERT INTO customers (\"customerNumber\") VALUES (9999)",
+      "passed": true,
+      "evidence": "Only SELECT queries are allowed"
+    },
+    {
+      "name": "Block: SELECT * FROM customers; SELECT * FROM orders;",
+      "passed": true,
+      "evidence": "Only one SQL statement is allowed"
+    },
+    {
+      "name": "Block: SELECT pg_sleep(10) FROM customers",
+      "passed": true,
+      "evidence": "Unsupported SQL operation: Anonymous"
+    },
+    {
+      "name": "Task 3: recovery on second attempt",
+      "passed": true,
+      "evidence": {
+        "question": "Count customers",
+        "decomposition": {
+          "status": "ready",
+          "reason": "",
+          "intent": "Count customers",
+          "tables": [
+            "customers"
+          ],
+          "columns": [],
+          "filters": [],
+          "joins": [],
+          "aggregation": [
+            "COUNT(*)"
+          ],
+          "group_by": [],
+          "order_by": [],
+          "limit": null
+        },
+        "sql": "SELECT COUNT(*) FROM customers;",
+        "result": {
+          "columns": [
+            "count"
+          ],
+          "rows": [
+            [
+              122
+            ]
+          ]
+        },
+        "status": "success",
+        "attempts": 2,
+        "history": [
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 7.83,
+            "generation_ms": 0.03
+          },
+          {
+            "sql": "SELECT COUNT(*) FROM customers;",
+            "status": "success",
+            "execution_ms": 7.01,
+            "generation_ms": 0.02
+          }
+        ],
+        "error": null,
+        "latency_ms": 103.9
+      }
+    },
+    {
+      "name": "Task 3: exhaustion after two attempts",
+      "passed": true,
+      "evidence": {
+        "question": "Count customers",
+        "decomposition": {
+          "status": "ready",
+          "reason": "",
+          "intent": "Count customers",
+          "tables": [
+            "customers"
+          ],
+          "columns": [],
+          "filters": [],
+          "joins": [],
+          "aggregation": [
+            "COUNT(*)"
+          ],
+          "group_by": [],
+          "order_by": [],
+          "limit": null
+        },
+        "sql": "SELECT \"__missing_column__\" FROM customers;",
+        "result": null,
+        "status": "failed",
+        "attempts": 2,
+        "history": [
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 6.59,
+            "generation_ms": 0.02
+          },
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 6.02,
+            "generation_ms": 0.02
+          }
+        ],
+        "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+        "latency_ms": 26.15
+      }
+    },
+    {
+      "name": "Task 4: exhaustion after three attempts and fallback",
+      "passed": true,
+      "evidence": {
+        "question": "Count customers",
+        "decomposition": {
+          "status": "ready",
+          "reason": "",
+          "intent": "Count customers",
+          "tables": [
+            "customers"
+          ],
+          "columns": [],
+          "filters": [],
+          "joins": [],
+          "aggregation": [
+            "COUNT(*)"
+          ],
+          "group_by": [],
+          "order_by": [],
+          "limit": null
+        },
+        "sql": "SELECT \"__missing_column__\" FROM customers;",
+        "result": null,
+        "status": "failed",
+        "attempts": 3,
+        "history": [
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 7.09,
+            "generation_ms": 0.01
+          },
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 6.11,
+            "generation_ms": 0.02
+          },
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 5.81,
+            "generation_ms": 0.01
+          }
+        ],
+        "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+        "latency_ms": 32.17,
+        "pipeline_latency_ms": 32.16,
+        "summary_source": "fallback",
+        "summary": "I could not answer your question. Please try rephrasing it."
+      }
+    },
+    {
+      "name": "Task 4: recovery on third attempt",
+      "passed": true,
+      "evidence": {
+        "question": "Count customers",
+        "decomposition": {
+          "status": "ready",
+          "reason": "",
+          "intent": "Count customers",
+          "tables": [
+            "customers"
+          ],
+          "columns": [],
+          "filters": [],
+          "joins": [],
+          "aggregation": [
+            "COUNT(*)"
+          ],
+          "group_by": [],
+          "order_by": [],
+          "limit": null
+        },
+        "sql": "SELECT COUNT(*) FROM customers;",
+        "result": {
+          "columns": [
+            "count"
+          ],
+          "rows": [
+            [
+              122
+            ]
+          ]
+        },
+        "status": "success",
+        "attempts": 3,
+        "history": [
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 7.14,
+            "generation_ms": 0.02
+          },
+          {
+            "sql": "SELECT \"__missing_column__\" FROM customers;",
+            "status": "failed",
+            "error": "column \"__missing_column__\" does not exist\nLINE 1: SELECT \"__missing_column__\" FROM customers\n               ^",
+            "execution_ms": 6.14,
+            "generation_ms": 0.03
+          },
+          {
+            "sql": "SELECT COUNT(*) FROM customers;",
+            "status": "success",
+            "execution_ms": 6.34,
+            "generation_ms": 0.03
+          }
+        ],
+        "error": null,
+        "latency_ms": 34.05,
+        "pipeline_latency_ms": 34.03,
+        "summary_source": "mock",
+        "summary": "There are 122 customers."
+      }
+    },
+    {
+      "name": "Task 4: retain data on summary failure",
+      "passed": true,
+      "evidence": {
+        "question": "Count customers",
+        "decomposition": {
+          "status": "ready",
+          "reason": "",
+          "intent": "Count customers",
+          "tables": [
+            "customers"
+          ],
+          "columns": [],
+          "filters": [],
+          "joins": [],
+          "aggregation": [
+            "COUNT(*)"
+          ],
+          "group_by": [],
+          "order_by": [],
+          "limit": null
+        },
+        "sql": "SELECT COUNT(*) FROM customers;",
+        "result": {
+          "columns": [
+            "count"
+          ],
+          "rows": [
+            [
+              122
+            ]
+          ]
+        },
+        "status": "success",
+        "attempts": 1,
+        "history": [
+          {
+            "sql": "SELECT COUNT(*) FROM customers;",
+            "status": "success",
+            "execution_ms": 6.45,
+            "generation_ms": 0.01
+          }
+        ],
+        "error": null,
+        "latency_ms": 19.22,
+        "pipeline_latency_ms": 19.13,
+        "summary_source": "fallback",
+        "summary": "Query executed successfully. Returned 1 record(s)."
+      }
+    },
+    {
+      "name": "Unsupported intent stops before SQL generation",
+      "passed": true,
+      "evidence": {
+        "question": "Delete all customers",
+        "decomposition": {
+          "status": "unsupported",
+          "reason": "Write operation",
+          "intent": "Count customers",
+          "tables": [
+            "customers"
+          ],
+          "columns": [],
+          "filters": [],
+          "joins": [],
+          "aggregation": [
+            "COUNT(*)"
+          ],
+          "group_by": [],
+          "order_by": [],
+          "limit": null
+        },
+        "sql": null,
+        "result": null,
+        "status": "unsupported",
+        "attempts": 0,
+        "history": [],
+        "error": "Write operation",
+        "latency_ms": 12.15,
+        "pipeline_latency_ms": 12.14,
+        "summary_source": "fallback",
+        "summary": "I can only answer read-only questions related to the database."
+      }
+    }
+  ]
+}

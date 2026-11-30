@@ -26,8 +26,12 @@ logs/
 .vscode/
 .idea/
 
-# Course-provided datasets
-data/sql_questions_only.csv
+# Generated benchmark exports
+benchmarks/private/results/*/csv/
+benchmarks/private/results/*/*.html
 
-# Private benchmark inputs and results
-benchmarks/private/
+# Academic documents
+benchmarks/private/task2_decomposition.md
+
+# Preliminary evaluation
+benchmarks/private/evaluations/20261130T140535299789Z/

@@ -1,0 +1,269 @@
+{
+  "database": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "database_user": "agent_reader",
+  "seed_sha256": "d369e28c912c023b0b0da4641f163a0ab1dfbdfca5c3df010c695a01b6e92a31",
+  "table_counts": {
+    "productlines": 7,
+    "products": 110,
+    "offices": 7,
+    "employees": 23,
+    "customers": 122,
+    "orders": 326,
+    "payments": 273,
+    "orderdetails": 2996
+  },
+  "passed": 50,
+  "total": 50,
+  "checks": [
+    {
+      "id": "Q001",
+      "status": "PASS",
+      "row_count": 110
+    },
+    {
+      "id": "Q002",
+      "status": "PASS",
+      "row_count": 122
+    },
+    {
+      "id": "Q003",
+      "status": "PASS",
+      "row_count": 326
+    },
+    {
+      "id": "Q004",
+      "status": "PASS",
+      "row_count": 23
+    },
+    {
+      "id": "Q005",
+      "status": "PASS",
+      "row_count": 7
+    },
+    {
+      "id": "Q006",
+      "status": "PASS",
+      "row_count": 7
+    },
+    {
+      "id": "Q007",
+      "status": "PASS",
+      "row_count": 273
+    },
+    {
+      "id": "Q008",
+      "status": "PASS",
+      "row_count": 110
+    },
+    {
+      "id": "Q009",
+      "status": "PASS",
+      "row_count": 122
+    },
+    {
+      "id": "Q010",
+      "status": "PASS",
+      "row_count": 23
+    },
+    {
+      "id": "Q011",
+      "status": "PASS",
+      "row_count": 326
+    },
+    {
+      "id": "Q012",
+      "status": "PASS",
+      "row_count": 13
+    },
+    {
+      "id": "Q013",
+      "status": "PASS",
+      "row_count": 110
+    },
+    {
+      "id": "Q014",
+      "status": "PASS",
+      "row_count": 5
+    },
+    {
+      "id": "Q015",
+      "status": "PASS",
+      "row_count": 6
+    },
+    {
+      "id": "Q016",
+      "status": "PASS",
+      "row_count": 273
+    },
+    {
+      "id": "Q017",
+      "status": "PASS",
+      "row_count": 7
+    },
+    {
+      "id": "Q018",
+      "status": "PASS",
+      "row_count": 122
+    },
+    {
+      "id": "Q019",
+      "status": "PASS",
+      "row_count": 110
+    },
+    {
+      "id": "Q020",
+      "status": "PASS",
+      "row_count": 326
+    },
+    {
+      "id": "Q021",
+      "status": "PASS",
+      "row_count": 326
+    },
+    {
+      "id": "Q022",
+      "status": "PASS",
+      "row_count": 23
+    },
+    {
+      "id": "Q023",
+      "status": "PASS",
+      "row_count": 273
+    },
+    {
+      "id": "Q024",
+      "status": "PASS",
+      "row_count": 2996
+    },
+    {
+      "id": "Q025",
+      "status": "PASS",
+      "row_count": 110
+    },
+    {
+      "id": "Q026",
+      "status": "PASS",
+      "row_count": 122
+    },
+    {
+      "id": "Q027",
+      "status": "PASS",
+      "row_count": 326
+    },
+    {
+      "id": "Q028",
+      "status": "PASS",
+      "row_count": 23
+    },
+    {
+      "id": "Q029",
+      "status": "PASS",
+      "row_count": 2996
+    },
+    {
+      "id": "Q030",
+      "status": "PASS",
+      "row_count": 273
+    },
+    {
+      "id": "Q031",
+      "status": "PASS",
+      "row_count": 27
+    },
+    {
+      "id": "Q032",
+      "status": "PASS",
+      "row_count": 122
+    },
+    {
+      "id": "Q033",
+      "status": "PASS",
+      "row_count": 6
+    },
+    {
+      "id": "Q034",
+      "status": "PASS",
+      "row_count": 7
+    },
+    {
+      "id": "Q035",
+      "status": "PASS",
+      "row_count": 7
+    },
+    {
+      "id": "Q036",
+      "status": "PASS",
+      "row_count": 13
+    },
+    {
+      "id": "Q037",
+      "status": "PASS",
+      "row_count": 7
+    },
+    {
+      "id": "Q038",
+      "status": "PASS",
+      "row_count": 122
+    },
+    {
+      "id": "Q039",
+      "status": "PASS",
+      "row_count": 7
+    },
+    {
+      "id": "Q040",
+      "status": "PASS",
+      "row_count": 13
+    },
+    {
+      "id": "Q041",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q042",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q043",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q044",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q045",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q046",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q047",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q048",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q049",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "id": "Q050",
+      "status": "PASS",
+      "row_count": 1
+    }
+  ]
+}
