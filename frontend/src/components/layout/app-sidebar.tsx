@@ -13,9 +13,10 @@ interface AppSidebarProps {
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
   onNewChat: () => void;
+  newChatDisabled: boolean;
 }
 
-export function AppSidebar({ theme, onThemeChange, onNewChat }: AppSidebarProps) {
+export function AppSidebar({ theme, onThemeChange, onNewChat, newChatDisabled }: AppSidebarProps) {
   return (
     <div className="flex min-h-full flex-col gap-6 px-4 py-4">
       <div className="flex items-center gap-2.5 pr-8 text-sm font-semibold">
@@ -29,6 +30,7 @@ export function AppSidebar({ theme, onThemeChange, onNewChat }: AppSidebarProps)
         type="button"
         variant="outline"
         className="h-11 w-full justify-start gap-2.5 px-3"
+        disabled={newChatDisabled}
         onClick={onNewChat}
       >
         <Plus aria-hidden="true" />
