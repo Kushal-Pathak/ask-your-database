@@ -16,7 +16,7 @@ export function resultValueText(value: ResultValue): string {
   return typeof value === "object" ? JSON.stringify(value) : String(value);
 }
 
-function parseIsoDate(value: string) {
+export function parseIsoDate(value: string) {
   const match = isoDateTime.exec(value);
   if (!match) return null;
 

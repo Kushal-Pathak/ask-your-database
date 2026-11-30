@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { SqlApiError, SqlResponse } from "@/services/sql-api";
 
 import { QueryDetails } from "./query-details";
-import { ResultTable } from "./result-table";
+import { ResultView } from "./result-view";
 
 export type ChatTurn = { id: number; question: string } & (
   | { state: "pending" }
@@ -86,7 +86,7 @@ function ConversationTurn({
         )}
         {turn.state === "response" && (
           <>
-            {turn.response.status === "success" && <ResultTable result={turn.response.result} />}
+            {turn.response.status === "success" && <ResultView result={turn.response.result} />}
             <QueryDetails response={turn.response} />
           </>
         )}

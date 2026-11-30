@@ -4,7 +4,9 @@ A React and TypeScript interface for asking questions about a database. The welc
 
 Each question runs independently through FastAPI. The page keeps questions and results in memory until you select New Chat or reload. Retry resends the failed question once. Light, Dark, and System preferences are saved in the browser.
 
-Successful answers show the returned rows below the summary. Select a column header to sort the rows, or open **Query details** to inspect and copy the generated SQL. Total response time includes the agent's work and is measured by the backend.
+Successful answers open with a metric or chart when the returned data supports one. Switch to **Table** to sort or inspect the complete results. **Query details** shows the generated SQL and total backend response time.
+
+Chart selection runs in the browser. Bar charts support up to 30 labels, line charts up to 120 time points, and scatter charts up to 200 complete pairs. Donuts require up to five categories and a complete, explicitly named share of total. The table preserves all returned values and remains available for results outside these rules.
 
 **Export CSV** downloads all returned rows in the active sort order. Empty fields represent database NULLs. An apostrophe prefixes formula-like text in the downloaded file. Spreadsheet apps may coerce numeric values or change that escaping when saving a CSV again.
 
