@@ -32,3 +32,25 @@ python -m uvicorn app.main:app --reload
 ```
 
 API documentation: http://127.0.0.1:8000/docs
+
+## Database Setup
+
+The application uses PostgreSQL 16 with Docker Compose.
+
+1. Place the provided seed.sql inside the data directory.
+2. Copy .env.example to .env.
+3. Configure the database passwords.
+4. Start PostgreSQL:
+
+```bash
+docker compose up -d
+```
+
+The database is initialized automatically on the first run.
+
+The application connects using a restricted read-only database role.
+
+## Health Checks
+
+- GET /health — Application health
+- GET /health/db — Database connectivity

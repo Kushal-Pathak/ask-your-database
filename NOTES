@@ -1,0 +1,9 @@
+Keep these commands for future development.
+Command	Purpose
+docker compose up -d	Start PostgreSQL
+docker compose ps	Check container status
+docker compose logs db	Inspect PostgreSQL logs
+docker compose stop	Stop PostgreSQL
+docker compose start	Restart the stopped container
+docker compose down	Remove the container, preserve stored data
+docker compose down -v	Remove container and stored database data

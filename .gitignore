@@ -25,3 +25,7 @@ logs/
 # IDE
 .vscode/
 .idea/
+
+# Course-provided datasets
+data/seed.sql
+data/sql_questions_only.csv
