@@ -30,8 +30,5 @@ logs/
 benchmarks/private/results/*/csv/
 benchmarks/private/results/*/*.html
 
-# Academic documents
-benchmarks/private/task2_decomposition.md
-
 # Preliminary evaluation
 benchmarks/private/evaluations/20261130T140535299789Z/
