@@ -34,7 +34,7 @@
       "evidence": "Unsupported SQL operation: Anonymous"
     },
     {
-      "name": "Task 3: recovery on second attempt",
+      "name": "Pipeline: recovery on second attempt",
       "passed": true,
       "evidence": {
         "question": "Count customers",
@@ -88,7 +88,7 @@
       }
     },
     {
-      "name": "Task 3: exhaustion after two attempts",
+      "name": "Pipeline: exhaustion after two attempts",
       "passed": true,
       "evidence": {
         "question": "Count customers",
@@ -134,7 +134,7 @@
       }
     },
     {
-      "name": "Task 4: exhaustion after three attempts and fallback",
+      "name": "Agent: exhaustion after three attempts and fallback",
       "passed": true,
       "evidence": {
         "question": "Count customers",
@@ -190,7 +190,7 @@
       }
     },
     {
-      "name": "Task 4: recovery on third attempt",
+      "name": "Agent: recovery on third attempt",
       "passed": true,
       "evidence": {
         "question": "Count customers",
@@ -254,7 +254,7 @@
       }
     },
     {
-      "name": "Task 4: retain data on summary failure",
+      "name": "Agent: retain data on summary failure",
       "passed": true,
       "evidence": {
         "question": "Count customers",

@@ -4,7 +4,7 @@ Classic Models PostgreSQL database — 50 natural language questions.
 
 Each question is broken into intent, tables, columns, filters and joins. Extra operations describe DISTINCT, aggregation or grouping where required. `*` means all columns of the named table. Column names are shown in plain notation; SQL generation must double-quote case-sensitive identifiers. No question in this dataset requires a WHERE filter. The join conditions are listed separately.
 
-Interpretation choices follow Task 1: price means buyPrice; list of vendors/countries/statuses/job titles means unique values; joined entity records include their requested related fields; optional relationships and zero counts are retained where specified; country whitespace is trimmed for grouping; monetary averages are rounded to two decimals. These are reference interpretations for student review, not instructions to pass the benchmark answers to the LLM.
+Benchmark interpretation rules: price means buyPrice; list of vendors/countries/statuses/job titles means unique values; joined entity records include their requested related fields; optional relationships and zero counts are retained where specified; country whitespace is trimmed for grouping; monetary averages are rounded to two decimals. These are reference interpretations for semantic review, not instructions to pass the benchmark answers to the LLM.
 
 ## Q001. List all products
 
