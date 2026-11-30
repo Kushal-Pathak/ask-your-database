@@ -43,6 +43,20 @@ test("posts the question alone and preserves the complete response", async (t) =
   assert.deepEqual(JSON.parse(options.body), request);
 });
 
+test("retains exact digits for integers and numeric tokens outside JavaScript precision", async (t) => {
+  const body = JSON.stringify({ ...success, result: { columns: ["data", "data", "price", "count"], rows: [] } })
+    .replace('"rows":[]', '"rows":[[9223372036854775807,1.234567890123456789,"100.10",122]]');
+  t.mock.method(globalThis, "fetch", async () => new Response(body));
+
+  const outcome = await requestSql(request);
+  assert.equal(outcome.ok, true);
+  assert.deepEqual(outcome.response.result, {
+    columns: ["data", "data", "price", "count"],
+    rows: [["9223372036854775807", "1.234567890123456789", "100.10", 122]],
+  });
+  assert.equal(outcome.response.latency_ms, 12.34);
+});
+
 test("accepts an empty successful result and each application-level outcome", async (t) => {
   let payload = {
     ...success,

@@ -1,10 +1,12 @@
+import { isSafeNumber, parse } from "lossless-json";
+
 type SqlRequest = { question: string };
 
 type JsonValue =
   | null | boolean | number | string
   | JsonValue[] | { [key: string]: JsonValue };
 
-type SqlResult = { columns: string[]; rows: JsonValue[][] };
+export type SqlResult = { columns: string[]; rows: JsonValue[][] };
 
 export type SqlResponse = {
   question: string;
@@ -97,11 +99,18 @@ export async function requestSql(request: SqlRequest): Promise<SqlApiOutcome> {
     return { ok: false, error: { kind: "http", status: response.status } };
   }
 
+  let body: string;
+  try {
+    body = await response.text();
+  } catch {
+    return { ok: false, error: { kind: "network" } };
+  }
+
   let payload: unknown;
   try {
-    payload = await response.json();
-  } catch (error) {
-    return { ok: false, error: { kind: error instanceof SyntaxError ? "invalid_response" : "network" } };
+    payload = parse(body, null, { parseNumber: (literal) => isSafeNumber(literal) ? Number(literal) : literal });
+  } catch {
+    return { ok: false, error: { kind: "invalid_response" } };
   }
 
   if (!isSqlResponse(payload)) {

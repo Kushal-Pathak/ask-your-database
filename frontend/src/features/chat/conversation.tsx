@@ -4,6 +4,9 @@ import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import type { SqlApiError, SqlResponse } from "@/services/sql-api";
 
+import { QueryDetails } from "./query-details";
+import { ResultTable } from "./result-table";
+
 export type ChatTurn = { id: number; question: string } & (
   | { state: "pending" }
   | { state: "response"; response: SqlResponse }
@@ -80,6 +83,12 @@ function ConversationTurn({
           >
             Retry
           </Button>
+        )}
+        {turn.state === "response" && (
+          <>
+            {turn.response.status === "success" && <ResultTable result={turn.response.result} />}
+            <QueryDetails response={turn.response} />
+          </>
         )}
       </div>
     </li>

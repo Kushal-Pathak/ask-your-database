@@ -4,6 +4,10 @@ A React and TypeScript interface for asking questions about a database. The welc
 
 Each question runs independently through FastAPI. The page keeps questions and results in memory until you select New Chat or reload. Retry resends the failed question once. Light, Dark, and System preferences are saved in the browser.
 
+Successful answers show the returned rows below the summary. Select a column header to sort the rows, or open **Query details** to inspect and copy the generated SQL. Total response time includes the agent's work and is measured by the backend.
+
+**Export CSV** downloads all returned rows in the active sort order. Empty fields represent database NULLs. An apostrophe prefixes formula-like text in the downloaded file. Spreadsheet apps may coerce numeric values or change that escaping when saving a CSV again.
+
 ## Local development
 
 Start the PostgreSQL database and FastAPI server using the [project setup instructions](../README.md). Then run these commands from `frontend/`.
