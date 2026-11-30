@@ -27,7 +27,6 @@ logs/
 .idea/
 
 # Course-provided datasets
-data/seed.sql
 data/sql_questions_only.csv
 
 # Private benchmark inputs and results
