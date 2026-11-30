@@ -85,6 +85,8 @@ def run_pipeline(question, *, max_attempts=2):
 
             response["attempts"] = attempt
 
+            generation_started = time.perf_counter()
+            
             sql = generate_sql(
                 question,
                 schema,
@@ -92,6 +94,8 @@ def run_pipeline(question, *, max_attempts=2):
                 previous_sql=previous_sql,
                 error=error
             )
+            
+            generation_ms = round((time.perf_counter() - generation_started) * 1000, 2)
 
             response["sql"] = sql
 
@@ -121,7 +125,8 @@ def run_pipeline(question, *, max_attempts=2):
                 response["history"].append({
                     "sql": sql,
                     "status": "success",
-                    "execution_ms": execution_ms
+                    "execution_ms": execution_ms,
+                    "generation_ms": generation_ms
                 })
 
                 response["result"] = result
@@ -147,7 +152,8 @@ def run_pipeline(question, *, max_attempts=2):
                     "sql": sql,
                     "status": "failed",
                     "error": error,
-                    "execution_ms": execution_ms
+                    "execution_ms": execution_ms,
+                    "generation_ms": generation_ms
                 })
 
                 logger.warning(
