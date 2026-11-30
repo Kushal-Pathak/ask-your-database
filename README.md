@@ -54,3 +54,25 @@ The application connects using a restricted read-only database role.
 
 - GET /health — Application health
 - GET /health/db — Database connectivity
+
+## Benchmark Preparation
+
+The system uses 50 natural language questions to evaluate
+Text-to-SQL performance.
+
+Place the private benchmark dataset inside benchmarks/private/
+and the original seed inside data/seed.sql.
+
+Run the benchmark verification:
+
+```bash
+python -m benchmarks.prepare
+```
+
+The script verifies reference SQL queries against PostgreSQL
+and generates result exports and benchmark documentation.
+
+The primary evaluation metric is execution accuracy.
+
+Private benchmark datasets and results are excluded from
+version control.
