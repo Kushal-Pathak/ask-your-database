@@ -60,7 +60,7 @@ function isSqlResult(value: unknown): value is SqlResult {
   return Array.isArray(value.rows) && value.rows.every((row) => Array.isArray(row) && row.length === columnCount);
 }
 
-function isSqlResponse(value: unknown): value is SqlResponse {
+export function isSqlResponse(value: unknown): value is SqlResponse {
   if (
     !isObject(value) ||
     typeof value.question !== "string" ||

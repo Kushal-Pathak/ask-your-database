@@ -2,18 +2,14 @@ import { LoaderCircle } from "lucide-react";
 import { useRef } from "react";
 
 import { Button } from "@/components/ui/button";
-import type { SqlApiError, SqlResponse } from "@/services/sql-api";
+import type { SqlApiError } from "@/services/sql-api";
 
+import type { ChatTurn } from "./conversation-state";
 import { QueryDetails } from "./query-details";
 import { ResultView } from "./result-view";
 
-export type ChatTurn = { id: number; question: string } & (
-  | { state: "pending" }
-  | { state: "response"; response: SqlResponse }
-  | { state: "error"; error: SqlApiError }
-);
-
 interface ConversationProps {
+  title: string;
   turns: ChatTurn[];
   pending: boolean;
   onRetry: (turn: ChatTurn) => void;
@@ -43,9 +39,9 @@ function ConversationTurn({
   turn,
   pending,
   onRetry,
-}: Omit<ConversationProps, "turns"> & { turn: ChatTurn }) {
+}: Omit<ConversationProps, "turns" | "title"> & { turn: ChatTurn }) {
   const responseRef = useRef<HTMLDivElement>(null);
-  const canRetry = turn.state === "error" || (turn.state === "response" && turn.response.status === "failed");
+  const canRetry = turn.state === "interrupted" || turn.state === "error" || (turn.state === "response" && turn.response.status === "failed");
 
   return (
     <li className="flex min-w-0 flex-col gap-4">
@@ -69,6 +65,7 @@ function ConversationTurn({
           )}
           {turn.state === "response" && turn.response.summary}
           {turn.state === "error" && errorMessage(turn.error)}
+          {turn.state === "interrupted" && "This query was interrupted. Retry to run it again."}
         </div>
         {canRetry && (
           <Button
@@ -95,10 +92,10 @@ function ConversationTurn({
   );
 }
 
-export function Conversation({ turns, pending, onRetry }: ConversationProps) {
+export function Conversation({ title, turns, pending, onRetry }: ConversationProps) {
   return (
     <section aria-labelledby="conversation-title" className="min-w-0 flex-1 py-8">
-      <h1 id="conversation-title" className="text-xl font-semibold tracking-tight">Conversation</h1>
+      <h1 id="conversation-title" className="text-xl font-semibold tracking-tight wrap-anywhere">{title}</h1>
       <p className="mt-1 text-sm text-muted-foreground">Each question runs independently.</p>
 
       <ol className="mt-6 flex flex-col gap-6" aria-label="Questions and responses" role="list">

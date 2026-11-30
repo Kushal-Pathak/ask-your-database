@@ -19,9 +19,14 @@ function isDesktopViewport() {
 
 type SidebarProps = ComponentProps<typeof AppSidebar>;
 
-function MobileSidebar({ onNewChat, ...sidebarProps }: SidebarProps) {
+function MobileSidebar({ onNewChat, history, ...sidebarProps }: SidebarProps) {
   const [open, setOpen] = useState(false);
-  const startNewChat = useRef(false);
+  const afterClose = useRef<(() => void) | null>(null);
+
+  function navigate(action: () => void) {
+    afterClose.current = action;
+    setOpen(false);
+  }
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -33,19 +38,18 @@ function MobileSidebar({ onNewChat, ...sidebarProps }: SidebarProps) {
       <SheetContent
         title="Chat sidebar"
         onCloseAutoFocus={(event) => {
-          if (startNewChat.current) {
+          const action = afterClose.current;
+          if (action) {
             event.preventDefault();
-            startNewChat.current = false;
-            onNewChat();
+            afterClose.current = null;
+            action();
           }
         }}
       >
         <AppSidebar
           {...sidebarProps}
-          onNewChat={() => {
-            startNewChat.current = true;
-            setOpen(false);
-          }}
+          onNewChat={() => navigate(onNewChat)}
+          history={{ ...history, onOpen: (id) => navigate(() => history.onOpen(id)) }}
         />
       </SheetContent>
     </Sheet>
@@ -57,7 +61,7 @@ export function AppLayout({ children, ...sidebarProps }: SidebarProps & { childr
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="flex min-h-dvh">
+    <div className="flex min-h-dvh lg:h-dvh lg:overflow-hidden">
       <a
         href="#conversation"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:p-2 focus:outline-2 focus:outline-ring"
@@ -96,7 +100,7 @@ export function AppLayout({ children, ...sidebarProps }: SidebarProps & { childr
           )}
           {(!isDesktop || !sidebarOpen) && <span className="text-sm font-semibold">Ask Your Database</span>}
         </header>
-        <main id="conversation" tabIndex={-1} className="flex min-w-0 flex-1 flex-col">
+        <main id="conversation" tabIndex={-1} className="flex min-h-0 min-w-0 flex-1 flex-col">
           {children}
         </main>
       </div>

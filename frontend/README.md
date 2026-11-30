@@ -2,7 +2,7 @@
 
 A React and TypeScript interface for asking questions about a database. The welcome screen offers four examples from the Classic Models sample schema. Selecting an example fills the composer so you can edit it before sending.
 
-Each question runs independently through FastAPI. The page keeps questions and results in memory until you select New Chat or reload. Retry resends the failed question once. Light, Dark, and System preferences are saved in the browser.
+Each question runs independently through FastAPI. The sidebar lists saved conversations and lets you search, rename, or delete them. Conversation history, including full query results, is stored in IndexedDB in this browser on this device. Reloading restores the last selected conversation. Unsent drafts stay in memory during the current visit. Retry resends a failed or interrupted question when selected. Light, Dark, and System preferences are saved in the browser.
 
 Successful answers open with a metric or chart when the returned data supports one. Switch to **Table** to sort or inspect the complete results. **Query details** shows the generated SQL and total backend response time.
 
