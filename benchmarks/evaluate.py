@@ -1,4 +1,4 @@
-"""Evaluate Task 3 and Task 4 against the private verified benchmark.
+"""Evaluate the pipeline and agent against the verified benchmark.
 
 Run from the project root: python -m benchmarks.evaluate --mode both
 """
@@ -235,20 +235,20 @@ def run_evaluation(mode, items, benchmark_path, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["pipeline", "agent", "both"], default="both")
-    parser.add_argument("--benchmark", type=Path, help="Path to a verified Step 04 benchmark.json")
+    parser.add_argument("--benchmark", type=Path, help="Path to a verified benchmark.json")
     parser.add_argument("--limit", type=int, default=50, choices=range(1, 51), metavar="1..50")
     args = parser.parse_args()
 
     candidates = sorted((PRIVATE / "results").glob("*/benchmark.json"))
     path = args.benchmark.resolve() if args.benchmark else (candidates[-1] if candidates else None)
     if path is None or not path.is_file():
-        parser.error("Verified benchmark.json not found. Complete Step 04 or use --benchmark PATH.")
+        parser.error("Verified benchmark.json not found. Run benchmarks.prepare or use --benchmark PATH.")
     verification_path = path.with_name("verification.json")
     if not verification_path.is_file():
-        parser.error("The benchmark needs its Step 04 verification.json beside it.")
+        parser.error("The benchmark needs its verification.json beside it.")
     verification = load_json(verification_path)
     if verification.get("passed") != 50 or verification.get("total") != 50:
-        parser.error("Step 04 did not verify all 50 questions.")
+        parser.error("Benchmark preparation did not verify all 50 questions.")
     if hashlib.sha256((ROOT / "data" / "seed.sql").read_bytes()).hexdigest() != verification.get("seed_sha256"):
         parser.error("The seed file differs from the verified benchmark.")
     items = load_json(path)

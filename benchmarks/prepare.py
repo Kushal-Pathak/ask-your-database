@@ -1,4 +1,4 @@
-"""Verify reviewed reference SQL against PostgreSQL and export Task 1 evidence.
+"""Verify reviewed reference SQL against PostgreSQL and export benchmark results.
 Run from the project root: python -m benchmarks.prepare
 """
 import csv
@@ -83,9 +83,9 @@ def render_report(path, items, db_version, seed_hash):
         sql = re.sub(r' (LEFT JOIN|JOIN|FROM|ON|GROUP BY|ORDER BY|WHERE|HAVING) ', r'\n\1 ', item['expected_sql'])
         qid = item['id']
         sections.append(f'<section><h2>{esc(qid)}. {esc(item["question"])}</h2><p><b>Reference SQL</b></p><pre>{esc(sql)}</pre><p><b>Explanation:</b> {esc(item["explanation"])}</p><p><b>Interpretation:</b> {esc(item["interpretation"])}</p><p><b>PostgreSQL result:</b> {len(rows)} row(s). Showing {min(3,len(rows))}. <a href="csv/{esc(qid)}.csv">Full CSV export</a>.</p>{"".join(previews)}</section>')
-    document = '''<!doctype html><html lang="en"><meta charset="utf-8"><title>Task 1 — SQL Benchmark</title><style>
+    document = '''<!doctype html><html lang="en"><meta charset="utf-8"><title>SQL Benchmark</title><style>
     body{font:12px Arial,sans-serif;color:#111;background:white;max-width:850px;margin:30px auto;padding:0 15px;line-height:1.45}h1{font-size:24px}h2{font-size:16px;border-bottom:1px solid #aaa;padding-bottom:5px}section{margin:25px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f5f5;padding:10px;font-size:11px}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:5px 0 10px}th,td{text-align:left;border:1px solid #bbb;padding:4px;overflow-wrap:anywhere;vertical-align:top}th{width:34%;font-weight:600} .sample{break-inside:avoid}a{color:#111} @media print{body{margin:0;padding:0}h2{break-after:avoid}pre{break-inside:avoid}section{break-before:page}section:first-of-type{break-before:auto}} </style><body>'''
-    document += f'<h1>Task 1: SQL Benchmark Dataset</h1><p>Classic Models · {len(items)} reference questions · PostgreSQL execution evidence</p><p>Database: {esc(db_version)}<br>Seed SHA-256: {esc(seed_hash)}</p><p>All reference queries executed successfully and matched the provisional snapshots. Student must review SQL semantics and interpretations before submission. CSV exports contain complete results; previews may shorten long text. In CSV, \\N represents SQL NULL. Row order is not required by these questions.</p>'
+    document += f'<h1>SQL Benchmark Dataset</h1><p>Classic Models · {len(items)} reference questions · PostgreSQL execution evidence</p><p>Database: {esc(db_version)}<br>Seed SHA-256: {esc(seed_hash)}</p><p>All reference queries executed successfully and matched the provisional snapshots. Review SQL semantics and interpretations before evaluation. CSV exports contain complete results; previews may shorten long text. In CSV, \\N represents SQL NULL. Row order is not required by these questions.</p>'
     path.write_text(document + ''.join(sections) + '</body></html>', encoding='utf-8')
 
 
@@ -143,7 +143,7 @@ def main():
         print('Review mismatches/errors. No verified benchmark or submission report was produced.')
         return 1
     write_json(output / 'benchmark.json', verified)
-    render_report(output / 'task1_benchmark.html', verified, version, seed_hash)
+    render_report(output / 'benchmark_report.html', verified, version, seed_hash)
     return 0
 
 
